@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 Mi Lista de Deseos de Navidad 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #c0392b;
+    --rojo-osc: #8e1b13;
+    --verde: #1e6b3a;
+    --verde-osc: #0f3d22;
+    --oro: #f4c542;
+    --nieve: #fffaf3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--nieve);
+    background: radial-gradient(ellipse at top, #16503a 0%, var(--verde-osc) 55%, #071c10 100%) fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ❄ Nieve */
+  .copo {
+    position: fixed; top: -2rem; z-index: 0; pointer-events: none;
+    color: #fff; opacity: .85; user-select: none;
+    animation: caer linear infinite;
+  }
+  @keyframes caer {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Luces */
+  .luces {
+    display: flex; justify-content: space-around; padding: 0 1rem;
+    position: relative; z-index: 2;
+  }
+  .luces::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 6px;
+    height: 2px; background: #2b2b2b;
+  }
+  .luz {
+    width: 14px; height: 22px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin-top: 6px; position: relative;
+    animation: brillar 1.2s ease-in-out infinite alternate;
+  }
+  .luz:nth-child(4n+1) { background: #ff4d4d; color: #ff4d4d; }
+  .luz:nth-child(4n+2) { background: var(--oro); color: var(--oro); animation-delay: .3s; }
+  .luz:nth-child(4n+3) { background: #4dd2ff; color: #4dd2ff; animation-delay: .6s; }
+  .luz:nth-child(4n+4) { background: #6dff8a; color: #6dff8a; animation-delay: .9s; }
+  @keyframes brillar {
+    from { opacity: .35; box-shadow: none; }
+    to   { opacity: 1; box-shadow: 0 0 14px 4px currentColor; }
+  }
+
+  header {
+    position: relative; z-index: 1;
+    text-align: center; padding: 2.5rem 1rem 1rem;
+  }
+  .escena { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 10px 25px rgba(0,0,0,.4)); }
+  h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    color: var(--oro);
+    text-shadow: 0 3px 0 var(--rojo-osc), 0 0 25px rgba(244,197,66,.45);
+    margin-top: .5rem;
+  }
+  header p { font-size: 1.15rem; opacity: .9; margin-top: .4rem; }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem;
+    display: grid; gap: 1.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .regalo {
+    display: flex; flex-direction: column;
+    background: var(--nieve); color: #2a1a12;
+    border-radius: 18px; overflow: hidden; text-decoration: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    position: relative; cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    border: 4px solid var(--rojo);
+  }
+  .regalo:hover, .regalo:focus-visible {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    outline: none;
+  }
+  /* cinta de regalo */
+  .regalo::before, .regalo::after {
+    content: ""; position: absolute; background: var(--oro); z-index: 2; opacity: .9;
+  }
+  .regalo::before { top: 0; bottom: 0; left: 50%; width: 10px; transform: translateX(-50%); }
+  .regalo::after  { left: 0; right: 0; top: 200px; height: 10px; }
+  .moño {
+    position: absolute; top: 186px; left: 50%; transform: translateX(-50%);
+    font-size: 2rem; z-index: 3; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+  }
+
+  .foto {
+    height: 205px; background: #fff; display: grid; place-items: center; overflow: hidden;
+  }
+  .foto img { width: 100%; height: 100%; object-fit: contain; padding: .6rem; }
+  .foto .relleno {
+    width: 100%; height: 100%; display: grid; place-items: center;
+    font-size: 4.5rem;
+    background: repeating-linear-gradient(45deg, #fdecea 0 18px, #fff 18px 36px);
+  }
+
+  .info {
+    padding: 1.6rem 1.1rem 1.2rem; flex: 1;
+    display: flex; flex-direction: column; gap: .6rem;
+    background: var(--nieve); position: relative; z-index: 3;
+  }
+  .info h2 { font-size: 1.05rem; line-height: 1.3; }
+  .tienda { font-size: .85rem; color: var(--verde); font-weight: 700; }
+  .boton {
+    margin-top: auto; align-self: flex-start;
+    background: var(--rojo); color: #fff; font-weight: 800;
+    padding: .55rem 1rem; border-radius: 999px; font-size: .9rem;
+  }
+  .regalo:hover .boton { background: var(--verde); }
+
+  footer { text-align: center; padding: 0 1rem 2.5rem; opacity: .75; position: relative; z-index: 1; }
+
+  /* Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    display: none; place-items: center; padding: 1rem;
+    background: rgba(5, 20, 10, .75); backdrop-filter: blur(4px);
+  }
+  .modal.abierto { display: grid; animation: aparecer .25s ease; }
+  @keyframes aparecer { from { opacity: 0; } }
+  .tarjeta {
+    background: var(--nieve); color: #2a1a12;
+    max-width: 460px; width: 100%; border-radius: 22px;
+    padding: 2rem 1.6rem 1.6rem; text-align: center;
+    border: 6px solid var(--rojo);
+    box-shadow: 0 0 0 6px var(--oro), 0 25px 60px rgba(0,0,0,.5);
+    animation: rebote .45s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes rebote { from { transform: scale(.6) rotate(-6deg); } }
+  .tarjeta .grinch { font-size: 4rem; animation: sacudir 1s ease-in-out infinite; display: inline-block; }
+  @keyframes sacudir { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  .tarjeta h3 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2rem; color: var(--rojo); margin: .3rem 0 .6rem;
+  }
+  .tarjeta p { font-size: 1.15rem; line-height: 1.5; }
+  .tarjeta button {
+    margin-top: 1.4rem; border: 0; cursor: pointer;
+    background: var(--verde); color: #fff; font: inherit; font-weight: 800;
+    padding: .75rem 1.4rem; border-radius: 999px;
+  }
+  .tarjeta button:hover { background: var(--verde-osc); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copo, .luz, .tarjeta, .grinch { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="luces" id="luces" aria-hidden="true"></div>
+
+<header>
+  <!-- Escena navideña -->
+  <svg class="escena" viewBox="0 0 300 260" role="img" aria-label="Árbol de Navidad con regalos">
+    <ellipse cx="150" cy="245" rx="130" ry="12" fill="#ffffff" opacity=".9"/>
+    <rect x="138" y="205" width="24" height="35" fill="#6b3b1f"/>
+    <polygon points="150,30 60,130 240,130" fill="#2e8b4e"/>
+    <polygon points="150,70 45,175 255,175" fill="#257a43"/>
+    <polygon points="150,115 30,215 270,215" fill="#1e6b3a"/>
+    <path d="M95 120 Q150 140 205 115" stroke="#f4c542" stroke-width="4" fill="none"/>
+    <path d="M75 165 Q150 190 228 160" stroke="#f4c542" stroke-width="4" fill="none"/>
+    <path d="M60 205 Q150 230 245 200" stroke="#f4c542" stroke-width="4" fill="none"/>
+    <circle cx="120" cy="105" r="7" fill="#e74c3c"/>
+    <circle cx="180" cy="100" r="7" fill="#4dd2ff"/>
+    <circle cx="100" cy="155" r="7" fill="#f4c542"/>
+    <circle cx="150" cy="150" r="7" fill="#e74c3c"/>
+    <circle cx="205" cy="150" r="7" fill="#ff8ad8"/>
+    <circle cx="85" cy="195" r="7" fill="#4dd2ff"/>
+    <circle cx="140" cy="198" r="7" fill="#f4c542"/>
+    <circle cx="215" cy="192" r="7" fill="#e74c3c"/>
+    <polygon points="150,5 157,24 177,24 161,36 167,55 150,43 133,55 139,36 123,24 143,24" fill="#f4c542"/>
+    <rect x="40" y="212" width="40" height="32" rx="3" fill="#c0392b"/>
+    <rect x="57" y="212" width="6" height="32" fill="#f4c542"/>
+    <rect x="215" y="218" width="48" height="26" rx="3" fill="#2f6fd6"/>
+    <rect x="236" y="218" width="6" height="26" fill="#ffffff"/>
+    <rect x="172" y="226" width="30" height="18" rx="3" fill="#8e44ad"/>
+    <rect x="184" y="226" width="5" height="18" fill="#f4c542"/>
+  </svg>
+  <h1>Mi Lista de Deseos</h1>
+  <p>🎅 Pincha un regalo y haz que esta Navidad sea épica 🎁</p>
+</header>
+
+<main id="lista"></main>
+
+<footer>Hecho con ❤️ y mucho espíritu navideño · Navidad 2026</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="tarjeta">
+    <div class="grinch">🤨</div>
+    <h3 id="modal-titulo">¡Alto ahí!</h3>
+    <p>¿En verdad quieres darme eso y no hacerme feliz con la <strong>lista real de deseos</strong>, Cata?</p>
+    <button type="button" id="cerrar">Mmm… déjame pensarlo 🎄</button>
+  </div>
+</div>
+
+<script>
+  // Lista de regalos. "imagen" puede ser una URL o un archivo en la carpeta img/.
+  const regalos = [
+    {
+      nombre: "Warhammer 40,000: Boarding Actions – Void War Bases",
+      tienda: "wargaming.cl",
+      url: "https://www.wargaming.cl/product/warhammer-40000-void-war-bases-2024",
+      imagen: "img/void-war-bases.png",
+      emoji: "🚀"
+    },
+    {
+      nombre: "Citadel Mixed Base Pack 2 (23 bases)",
+      tienda: "wargaming.cl",
+      url: "https://www.wargaming.cl/product/citadel-miniature-bases-mixed-base-pack-2",
+      imagen: "img/mixed-base-pack.png",
+      emoji: "⚫"
+    },
+    {
+      nombre: "Imanes de neodimio 3x0.5mm (100 unidades, N52)",
+      tienda: "wargaming.cl",
+      url: "https://www.wargaming.cl/product/imanes-neodimio-3x0-5mm-100-unidades-n52",
+      imagen: "img/imanes-neodimio.png",
+      emoji: "🧲"
+    },
+    {
+      nombre: "Age of Sigmar: Stormcast Eternals Paint Set",
+      tienda: "wargaming.cl",
+      url: "https://www.wargaming.cl/product/aos-s-e-paint-set-sim-tra-chn-pol-scn",
+      imagen: "img/aos-paint-set.png",
+      emoji: "🎨"
+    },
+    {
+      nombre: "Set de 17 pinceles para miniaturas (pincel seco + detalle)",
+      tienda: "Temu",
+      url: "https://www.temu.com/cl-en/17pcs-round-brush-collection-including-a-6pcs-miniature-dome-dry-brush-set-and-an-11pcs-miniature-painting-brush-set-featuring-detail-nylon-brushes-suitable-for-watercolor-oil-painting-crafts-and--perfect-as-holiday-gifts-g-601105720291469.html",
+      imagen: "https://img.kwcdn.com/product/fancy/28b60319-00b4-42cb-86dc-37de4e5aec12.jpg",
+      emoji: "🖌️"
+    }
+  ];
+
+  // Versión 1: el clic muestra el mensaje en vez de ir a la tienda.
+  // Cambia a false para que los enlaces lleven al producto original.
+  const MODO_BROMA = true;
+
+  const lista = document.getElementById("lista");
+  regalos.forEach(r => {
+    const a = document.createElement("a");
+    a.className = "regalo";
+    a.href = r.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `
+      <div class="foto">
+        <img src="${r.imagen}" alt="${r.nombre}" loading="lazy" referrerpolicy="no-referrer">
+      </div>
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="info">
+        <span class="tienda">${r.tienda}</span>
+        <h2>${r.nombre}</h2>
+        <span class="boton">¡Regálamelo! 🎁</span>
+      </div>`;
+    // Si no hay foto, se muestra un dibujito navideño
+    a.querySelector("img").addEventListener("error", e => {
+      e.target.parentElement.innerHTML = `<div class="relleno">${r.emoji}</div>`;
+    });
+    a.addEventListener("click", e => {
+      if (MODO_BROMA) { e.preventDefault(); abrirModal(); }
+    });
+    lista.appendChild(a);
+  });
+
+  const modal = document.getElementById("modal");
+  const cerrar = document.getElementById("cerrar");
+  function abrirModal() { modal.classList.add("abierto"); cerrar.focus(); }
+  function cerrarModal() { modal.classList.remove("abierto"); }
+  cerrar.addEventListener("click", cerrarModal);
+  modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarModal(); });
+
+  // Luces
+  const luces = document.getElementById("luces");
+  const n = Math.max(10, Math.floor(window.innerWidth / 45));
+  for (let i = 0; i < n; i++) luces.appendChild(Object.assign(document.createElement("span"), { className: "luz" }));
+
+  // Nieve
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 45; i++) {
+      const c = document.createElement("span");
+      c.className = "copo";
+      c.textContent = ["❄", "❅", "❆", "•"][i % 4];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.fontSize = (0.6 + Math.random() * 1.2) + "rem";
+      c.style.animationDuration = (7 + Math.random() * 10) + "s";
+      c.style.animationDelay = (-Math.random() * 15) + "s";
+      document.body.appendChild(c);
+    }
+  }
+</script>
+</body>
+</html>
